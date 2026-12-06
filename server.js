@@ -7,6 +7,15 @@ var app = express();
 // imports the cors module
 var cors = require("cors");
 
+// logs all incoming requests to the server
+app.use(function (request, response, next) {
+  // displays request method and requested url
+  console.log(request.method + " " + request.url);
+
+  // passes request to next middlewar/route
+  next();
+});
+
 // allows requests from the frontend
 app.use(cors());
 
