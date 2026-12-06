@@ -28,8 +28,8 @@ var path = require("path");
 // loads the private mongodb connection details
 require("dotenv").config({ path: "./config.env" });
 
-// imports the mongodb client
-const { MongoClient } = require("mongodb");
+// imports the mongodb client and objectid
+const { MongoClient, ObjectId } = require("mongodb");
 
 // combines the configuration variables into a connection string
 const uri =
@@ -50,7 +50,6 @@ var publicPath = path.resolve(__dirname, "staticFiles");
 
 // serves lesson images when requested through the images url
 app.use("/images", express.static(publicPath));
-
 
 // handles get requests for lesson data from mongodb
 app.get("/lessons", async function (request, response) {
@@ -81,6 +80,30 @@ app.post("/orders", async function (request, response) {
   // sends the result back to the frontend
   response.send(result);
 });
+
+// handles put requests to update lesson information
+app.put("/lessons/:_id", async function (request, response) {
+  // selects the lessons collection
+  let collection = await db.collection("Lessons");
+
+  // identifies the lesson that needs to be updated
+  const query = { _id: new ObjectId(request.params._id) };
+
+  // specifies which lesson attributes need to be updated
+  const updates = {
+    $set: request.body,
+  };
+
+  // updates the selected lesson in mongodb
+  let result = await collection.updateOne(query, updates);
+
+  // displays the result of the database update
+  console.log(result);
+
+  // sends the update result back to the frontend
+  response.send(result);
+});
+
 
 // handles unrecognised requests
 app.use(function (request, response) {
