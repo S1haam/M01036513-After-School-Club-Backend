@@ -104,6 +104,37 @@ app.put("/lessons/:_id", async function (request, response) {
   response.send(result);
 });
 
+// handles get requests for the enrolment of a selected lesson
+app.get("/enrolment/:lessonid", async function (request, response) {
+  // retrieves the lesson id from the requested url
+  const lessonId = Number(request.params.lessonid);
+
+  // selects the orders collection
+  let collection = await db.collection("Orders");
+
+  // retrieves all customer orders from mongodb
+  let orders = await collection.find({}).toArray();
+
+  // stores the total number of purchased spaces
+  let enrolment = 0;
+
+  // checks each customer order
+  for (let order of orders) {
+    // checks each lesson id stored in the order
+    for (let id of order.cart) {
+      // increases enrolment when the lesson ids match
+      if (id === lessonId) {
+        enrolment++;
+      }
+    }
+  }
+
+  // returns the enrolment information
+  response.send({
+    lessonId: lessonId,
+    enrolment: enrolment,
+  });
+});
 
 // handles unrecognised requests
 app.use(function (request, response) {
