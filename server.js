@@ -173,8 +173,10 @@ app.use(function (request, response) {
   response.status(404).send("Page Not Found!");
 });
 
-// starts the server on port 3000
-app.listen(3000, function () {
-  // confirms that the server has started successfully
-  console.log("App started on port 3000");
+// uses the port assigned by render or defaults to 3000 locally
+const port = process.env.PORT || 3000;
+
+// starts backend server on selected port
+app.listen(port, function () {
+  console.log("App started on port " + port);
 });
