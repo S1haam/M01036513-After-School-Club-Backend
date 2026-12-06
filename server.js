@@ -19,6 +19,9 @@ app.use(function (request, response, next) {
 // allows requests from the frontend
 app.use(cors());
 
+// allows the server to read incoming json data
+app.use(express.json());
+
 // imports the path module to locate image files
 var path = require("path");
 
@@ -126,6 +129,19 @@ app.get("/lessons", function (request, response) {
   // returns all lessons in json format
   response.json(lessons);
 });
+
+// handles post requests containing customer orders
+app.post("/orders", function (request, response) {
+  // retrieves the order information
+  var order = request.body;
+
+  // displays order info in terminal
+  console.log("Order received:", order);
+
+  // confirms that the order has been received
+  response.json("Order received successfully");
+});
+
 
 // handles unrecognised requests
 app.use(function (request, response) {
