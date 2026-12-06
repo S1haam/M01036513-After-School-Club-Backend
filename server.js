@@ -136,6 +136,37 @@ app.get("/enrolment/:lessonid", async function (request, response) {
   });
 });
 
+// handles get requests for searching lessons
+app.get("/search/:searchTerm", async function (request, response) {
+  // gets the search term and converts to lowercase
+  let searchTerm = request.params.searchTerm.toLowerCase();
+
+  // selects lessons collection
+  let collection = await db.collection("Lessons");
+
+  // gets all lessons from mongodb
+  let lessons = await collection.find({}).toArray();
+
+  // stores lessons that match the search term
+  let searchResults = [];
+
+  // checks each lesson for matching information
+  for (let lesson of lessons) {
+    if (
+      lesson.subject.toLowerCase().includes(searchTerm) ||
+      lesson.location.toLowerCase().includes(searchTerm) ||
+      String(lesson.price).includes(searchTerm) ||
+      String(lesson.spaces).includes(searchTerm)
+    ) {
+      // adds matching lessons to the search results
+      searchResults.push(lesson);
+    }
+  }
+
+  // sends matching lessons to the frontend
+  response.send(searchResults);
+});
+
 // handles unrecognised requests
 app.use(function (request, response) {
   // returns a 404 error when the requested route does not exist
