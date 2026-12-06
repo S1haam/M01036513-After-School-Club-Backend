@@ -103,13 +103,16 @@ var lessons = [
   },
 ];
 
-// handles incoming requests to the server
-app.use(function (request, response) {
-  // logs the requested url in the terminal
-  console.log("In comes a request to: " + request.url);
-
+// handles get requests for lesson data
+app.get("/lessons", function (request, response) {
   // returns all lessons in json format
   response.json(lessons);
+});
+
+// handles unrecognised requests
+app.use(function (request, response) {
+  // returns a 404 error when the requested route does not exist
+  response.status(404).send("Page Not Found!");
 });
 
 // starts the server on port 3000
