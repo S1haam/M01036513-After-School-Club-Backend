@@ -64,16 +64,22 @@ app.get("/lessons", async function (request, response) {
   response.send(results);
 });
 
-// handles post requests containing customer orders
-app.post("/orders", function (request, response) {
-  // retrieves the order information
+// handles post requests and stores customer orders in mongodb
+app.post("/orders", async function (request, response) {
+  // retrieves the order information from frontend
   var order = request.body;
 
-  // displays order info in terminal
-  console.log("Order received:", order);
+  // selects the orders collection
+  let collection = await db.collection("Orders");
 
-  // confirms that the order has been received
-  response.json("Order received successfully");
+  // inserts customer order into database
+  let result = await collection.insertOne(order);
+
+  // displays result of database insertion
+  console.log(result);
+
+  // sends the result back to the frontend
+  response.send(result);
 });
 
 // handles unrecognised requests
