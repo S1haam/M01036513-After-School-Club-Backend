@@ -19,6 +19,15 @@ app.use(function (request, response, next) {
 // allows requests from the frontend
 app.use(cors());
 
+// imports the path module to locate image files
+var path = require("path");
+
+// locates the folder containing the lesson images
+var publicPath = path.resolve(__dirname, "staticFiles");
+
+// serves lesson images when requested through the images url
+app.use("/images", express.static(publicPath));
+
 // stores lessons
 var lessons = [
   {
@@ -27,7 +36,7 @@ var lessons = [
     location: "Edmonton Green",
     price: 25,
     spaces: 5,
-    image: "images/mathematics.jpg",
+    image: "http://localhost:3000/images/mathematics.jpg",
   },
 
   {
@@ -36,7 +45,7 @@ var lessons = [
     location: "Enfield Town",
     price: 10,
     spaces: 5,
-    image: "images/english.jpg",
+    image: "http://localhost:3000/images/english.jpg",
   },
 
   {
@@ -45,7 +54,7 @@ var lessons = [
     location: "Waltham Cross",
     price: 25,
     spaces: 5,
-    image: "images/science.jpg",
+    image: "http://localhost:3000/images/science.jpg",
   },
 
   {
@@ -54,7 +63,7 @@ var lessons = [
     location: "Hertfordshire",
     price: 25,
     spaces: 5,
-    image: "images/ict.jpg",
+    image: "http://localhost:3000/images/ict.jpg",
   },
 
   {
@@ -63,7 +72,7 @@ var lessons = [
     location: "Cheshunt",
     price: 10,
     spaces: 5,
-    image: "images/pe.jpg",
+    image: "http://localhost:3000/images/pe.jpg",
   },
 
   {
@@ -72,7 +81,7 @@ var lessons = [
     location: "Edmonton Green",
     price: 10,
     spaces: 5,
-    image: "images/drama.jpg",
+    image: "http://localhost:3000/images/drama.jpg",
   },
 
   {
@@ -81,7 +90,7 @@ var lessons = [
     location: "Enfield Town",
     price: 10,
     spaces: 5,
-    image: "images/french.jpg",
+    image: "http://localhost:3000/images/french.jpg",
   },
 
   {
@@ -90,7 +99,7 @@ var lessons = [
     location: "Waltham Cross",
     price: 10,
     spaces: 5,
-    image: "images/bsl.jpg",
+    image: "http://localhost:3000/images/bsl.jpg",
   },
 
   {
@@ -99,7 +108,7 @@ var lessons = [
     location: "Hertfordshire",
     price: 10,
     spaces: 5,
-    image: "images/art.jpg",
+    image: "http://localhost:3000/images/art.jpg",
   },
 
   {
@@ -108,7 +117,7 @@ var lessons = [
     location: "Cheshunt",
     price: 15,
     spaces: 5,
-    image: "images/food.jpg",
+    image: "http://localhost:3000/images/food.jpg",
   },
 ];
 
